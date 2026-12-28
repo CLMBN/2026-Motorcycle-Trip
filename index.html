@@ -685,6 +685,81 @@
     font-size:11px;
     color:var(--muted);
   }
+
+  /* ---------- TRIP HIGHLIGHT REEL ---------- */
+  .highlight-reel{
+    margin:28px 0 8px;
+    padding:22px 22px 18px;
+    border:2px solid var(--ink);
+    border-radius:8px;
+    background:var(--white);
+  }
+  .highlight-reel .block-label{margin-bottom:6px;}
+  .highlight-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(28px,4vw,38px);
+    letter-spacing:0.02em;
+    line-height:1;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .highlight-caption{
+    font-family:'Fraunces',serif;
+    font-style:italic;
+    font-size:16px;
+    color:var(--forest-2);
+    margin:0 0 16px;
+    max-width:62ch;
+  }
+  .highlight-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    border:2px solid var(--ink);
+    border-radius:6px;
+    overflow:hidden;
+    background:var(--ink);
+  }
+  .highlight-frame iframe{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    border:0;
+    display:block;
+  }
+  .highlight-meta{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:12px;
+  }
+  .highlight-duration{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:0;
+  }
+  .highlight-yt-link{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--rust-2);
+    text-decoration:none;
+  }
+  .highlight-yt-link:hover{text-decoration:underline;}
+  .highlight-yt-link:focus-visible{outline:3px solid var(--rust); outline-offset:2px;}
+  @media (max-width:640px){
+    .highlight-reel{
+      margin:20px 14px 8px;
+      padding:16px 12px 14px;
+    }
+    .highlight-caption{font-size:15px;}
+  }
 </style>
 </head>
 <body>
@@ -720,8 +795,21 @@
     if (closeBtn) closeBtn.setAttribute('aria-label', lang === 'es' ? 'Cerrar' : 'Close');
     if (prevBtn) prevBtn.setAttribute('aria-label', lang === 'es' ? 'Foto anterior' : 'Previous photo');
     if (nextBtn) nextBtn.setAttribute('aria-label', lang === 'es' ? 'Siguiente foto' : 'Next photo');
+    const highlightFrame = document.getElementById('highlight-reel-frame');
+    if (highlightFrame) {
+      highlightFrame.setAttribute(
+        'title',
+        lang === 'es'
+          ? 'Tres días sobre dos ruedas — Viaje en moto por Nueva Inglaterra (sept 2026)'
+          : 'Three Days on Two Wheels — New England Motorcycle Trip (Sept 2026)'
+      );
+    }
     if (lbGroup.length) renderLightbox();
   }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (currentLang === 'es') setLang('es');
+  });
 
   function renderLightbox() {
     const btn = lbGroup[lbIndex];
@@ -835,6 +923,26 @@
       <button class="lang-btn" type="button" data-lang-btn="es">ES</button>
     </div>
   </header>
+
+  <section class="highlight-reel" aria-labelledby="highlight-reel-heading">
+    <p class="block-label"><span class="i18n-en">Quick overview</span><span class="i18n-es">Resumen rápido</span></p>
+    <h2 class="highlight-title" id="highlight-reel-heading"><span class="i18n-en">Trip Highlight Reel</span><span class="i18n-es">Resumen del viaje</span></h2>
+    <p class="highlight-caption"><span class="i18n-en">A 4:26 look at the three-day loop — White Mountains, the Kancamagus, the Maine coast, and the ride home. Scroll down for maps and day-by-day details.</span><span class="i18n-es">Un vistazo de 4:26 al recorrido de tres días — las White Mountains, el Kancamagus, la costa de Maine y el regreso a casa. Desplázate hacia abajo para ver los mapas y el detalle día por día.</span></p>
+    <div class="highlight-frame">
+      <iframe
+        id="highlight-reel-frame"
+        src="https://www.youtube.com/embed/OnBVKeSdPjg"
+        title="Three Days on Two Wheels — New England Motorcycle Trip (Sept 2026)"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    </div>
+    <div class="highlight-meta">
+      <p class="highlight-duration"><span class="i18n-en">4:26 · widescreen</span><span class="i18n-es">4:26 · pantalla ancha</span></p>
+      <a class="highlight-yt-link" href="https://www.youtube.com/watch?v=OnBVKeSdPjg" target="_blank" rel="noopener"><span class="i18n-en">Watch on YouTube ↗</span><span class="i18n-es">Ver en YouTube ↗</span></a>
+    </div>
+  </section>
 
   <div class="tabs">
     <button class="tab-btn active" data-tab="route"><span class="i18n-en">Route</span><span class="i18n-es">Ruta</span></button>
